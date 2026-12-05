@@ -1,0 +1,57 @@
+@use "../../../styles/mixins" as *;
+
+.shell {
+  min-height: 100dvh;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 20px var(--gutter) 0;
+
+  @include sm-up {
+    gap: 32px;
+    padding-top: 36px;
+  }
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.h1 {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+
+  @include sm-up { font-size: 34px; }
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.roleCard {
+  padding: 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  animation: reveal 0.25s var(--ease-out);
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(-4px); }
+}

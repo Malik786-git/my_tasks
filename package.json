@@ -1,0 +1,33 @@
+{
+  "name": "team-planner",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Team Planner – personal & team task planning with roles and plan limits.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "dependencies": {
+    "mongoose": "^9.13.2",
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "16.5.0",
+    "sass": "^1.108.2",
+    "typescript": "5.9.3"
+  }
+}

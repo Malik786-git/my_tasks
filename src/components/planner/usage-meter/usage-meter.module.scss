@@ -1,0 +1,47 @@
+@use "../../../styles/mixins" as *;
+
+.meter {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.text {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+
+  strong { color: var(--text); font-weight: 700; }
+}
+
+.left { color: var(--text-subtle); }
+
+.upgrade {
+  @include reset-button;
+  font-weight: 700;
+  color: var(--accent);
+  &:hover { text-decoration: underline; }
+  &:focus-visible { @include focus-ring; }
+}
+
+.track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-muted);
+  overflow: hidden;
+}
+
+.bar {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease-out), background-color 0.2s ease;
+}
+
+.near .bar { background: var(--status-doing); }
+.full .bar { background: var(--danger); }

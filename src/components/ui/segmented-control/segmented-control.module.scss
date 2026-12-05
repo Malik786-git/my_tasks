@@ -1,0 +1,43 @@
+@use "../../../styles/mixins" as *;
+
+.group {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  background: var(--surface-muted);
+  border-radius: var(--radius);
+  width: 100%;
+}
+
+.segment {
+  @include reset-button;
+  flex: 1 1 0;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: calc(var(--radius) - 3px);
+  color: var(--text-muted);
+  font-weight: 600;
+  transition: background-color 0.2s var(--ease-out), color 0.2s ease, box-shadow 0.2s ease;
+
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  @media (hover: hover) { &:hover:not(.selected):not(:disabled) { color: var(--text); } }
+  &:focus-visible { @include focus-ring; }
+  &:disabled { cursor: not-allowed; opacity: 0.6; }
+}
+
+.selected {
+  background: var(--bg-elevated);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+
+.md .segment { height: 38px; font-size: 14px; padding: 0 12px; }
+.sm .segment { height: 30px; font-size: 13px; padding: 0 10px; }

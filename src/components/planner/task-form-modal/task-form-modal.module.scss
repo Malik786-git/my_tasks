@@ -1,0 +1,70 @@
+@use "../../../styles/mixins" as *;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.input {
+  height: 46px;
+  width: 100%;
+  padding: 0 14px;
+  font-size: 16px; // ≥16px prevents iOS auto-zoom
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+  &::placeholder { color: var(--text-subtle); }
+  &:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  &[aria-invalid="true"] { border-color: var(--danger); }
+  &:disabled { opacity: 0.6; }
+}
+
+.error {
+  font-size: 13px;
+  color: var(--danger);
+}
+
+.submitError {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: 14px;
+  font-weight: 500;
+
+  svg { flex-shrink: 0; }
+}
+
+.footer {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 8px;
+  margin-top: 6px;
+
+  > * { width: 100%; }
+
+  @include sm-up {
+    flex-direction: row;
+    justify-content: flex-end;
+    > * { width: auto; }
+  }
+}

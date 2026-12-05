@@ -1,0 +1,35 @@
+@use "../../../styles/mixins" as *;
+
+.text {
+  color: var(--text-muted);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  strong { color: var(--text); }
+}
+
+.error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: 14px;
+  svg { flex-shrink: 0; }
+}
+
+.footer {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 8px;
+  margin-top: 24px;
+  > * { width: 100%; }
+
+  @include sm-up {
+    flex-direction: row;
+    justify-content: flex-end;
+    > * { width: auto; }
+  }
+}

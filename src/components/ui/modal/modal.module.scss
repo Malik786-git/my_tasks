@@ -1,0 +1,98 @@
+@use "../../../styles/mixins" as *;
+
+.dialog {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  max-width: 100vw;
+  max-height: 100dvh;
+  width: 100%;
+  margin: auto auto 0;
+  overflow: visible;
+
+  &::backdrop {
+    background: rgb(15 14 12 / 45%);
+    backdrop-filter: blur(2px);
+    animation: fade 0.2s ease;
+  }
+
+  &[open] .panel { animation: sheet-in 0.28s var(--ease-out); }
+
+  @include sm-up {
+    margin: auto;
+    width: calc(100% - 48px);
+    &.sm { max-width: 420px; }
+    &.md { max-width: 520px; }
+    &[open] .panel { animation: pop-in 0.22s var(--ease-out); }
+  }
+}
+
+.panel {
+  background: var(--bg-elevated);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  box-shadow: var(--shadow-lg);
+  padding: 20px var(--gutter) calc(20px + env(safe-area-inset-bottom));
+  max-height: 92dvh;
+  overflow-y: auto;
+
+  @include sm-up {
+    border-radius: var(--radius-lg);
+    padding: 24px;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.headings { flex: 1; min-width: 0; }
+
+.title {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.description {
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.close {
+  @include reset-button;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin: -4px -6px 0 0;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  &:hover:not(:disabled) { background: var(--surface-muted); color: var(--text); }
+  &:focus-visible { @include focus-ring; }
+  &:disabled { opacity: 0.4; cursor: not-allowed; }
+}
+
+.body { margin-top: 20px; }
+
+.footer {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 8px;
+  margin-top: 24px;
+
+  > * { width: 100%; }
+
+  @include sm-up {
+    flex-direction: row;
+    justify-content: flex-end;
+    > * { width: auto; }
+  }
+}
+
+@keyframes fade { from { opacity: 0; } }
+@keyframes sheet-in { from { transform: translateY(100%); } }
+@keyframes pop-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } }

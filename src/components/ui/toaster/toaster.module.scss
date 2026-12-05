@@ -1,0 +1,77 @@
+@use "../../../styles/mixins" as *;
+
+.region {
+  position: fixed;
+  z-index: 100;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: calc(88px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+
+  @include sm-up {
+    left: auto;
+    bottom: 24px;
+    align-items: flex-end;
+  }
+}
+
+.toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 420px;
+  padding: 10px 10px 10px 14px;
+  border-radius: var(--radius);
+  background: var(--text);
+  color: var(--bg);
+  box-shadow: var(--shadow-lg);
+  font-size: 14px;
+  animation: toast-in 0.25s var(--ease-out);
+}
+
+.icon { display: grid; place-items: center; flex-shrink: 0; }
+.success .icon { color: var(--status-done); }
+.error .icon { color: var(--danger); }
+.info .icon { color: var(--accent); }
+
+.message { flex: 1; min-width: 0; }
+
+.action {
+  @include reset-button;
+  flex-shrink: 0;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 13px;
+  background: rgb(255 255 255 / 12%);
+  &:hover { background: rgb(255 255 255 / 20%); }
+  &:focus-visible { @include focus-ring; }
+
+  @media (prefers-color-scheme: dark) {
+    background: rgb(0 0 0 / 10%);
+    &:hover { background: rgb(0 0 0 / 18%); }
+  }
+}
+
+.dismiss {
+  @include reset-button;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  opacity: 0.6;
+  &:hover { opacity: 1; }
+  &:focus-visible { @include focus-ring; }
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(8px); }
+}

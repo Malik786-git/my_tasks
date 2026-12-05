@@ -1,0 +1,42 @@
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: var(--text-muted);
+  font-size: 14px;
+
+  strong { color: var(--text); }
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.perks {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-radius: var(--radius);
+  background: var(--surface-muted);
+  font-size: 14px;
+  font-weight: 600;
+
+  li { display: flex; align-items: center; gap: 10px; }
+  svg { color: var(--status-done); flex-shrink: 0; }
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 20px;
+}
